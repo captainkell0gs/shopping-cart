@@ -28,9 +28,39 @@
     color: #1a1a1a;
 }
 
+.cart__empty-state {
+    padding: 1.4rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+}
+
 .cart__empty {
-    padding: 1rem;
     color: #666;
+    font-size: 0.98rem;
+}
+
+.cart__empty-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.6rem 0.8rem;
+    border-radius: 8px;
+    background: #f7931a;
+    color: #fff;
+    font-weight: 700;
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+    box-shadow: 0 6px 14px rgba(247, 147, 26, 0.22);
+}
+
+.cart__empty-link:hover {
+    background: #e88713;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(247, 147, 26, 0.22);
 }
 
 .cart__items {
