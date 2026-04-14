@@ -1,71 +1,44 @@
-import { createContext, useEffect, useState } from 'react';
+import { createContext, useEffect, useReducer } from 'react';
 import PropTypes from 'prop-types';
+import { cartReducer, initialCartState, init } from './cartReducer';
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const CartContext = createContext();
 export function CartProvider({ children }) {
-    const [cartItems, setCartItems] = useState(() => {
-        try {
-            const savedCart = localStorage.getItem('cartItems');
-            return savedCart ? JSON.parse(savedCart) : [];
-        } catch {
-            return [];
-        }
-    });
+    const [state, dispatch] = useReducer(cartReducer, initialCartState, init);
 
     useEffect(() => {
-        localStorage.setItem('cartItems', JSON.stringify(cartItems));
-    }, [cartItems]);
+        localStorage.setItem("cartItems", JSON.stringify(state.items));
+    }, [state.items]);
 
-    function addToCart(product, quantity) {
-        setCartItems((prev) => {
-            const existing = prev.find((item) => item.id === product.id);
+    const addToCart = (product) => {
+        dispatch({ type: 'ADD_ITEM', payload: product });
+    };
 
-            if (existing) {
-                return prev.map((item) =>
-                    item.id === product.id
-                        ? { ...item, quantity: item.quantity + quantity }
-                        : item
-                );
-            }
-            return [...prev, {
-                id: product.id,
-                title: product.title,
-                price: product.price,
-                image: product.thumbnail,
-                quantity,
-            }];
-        });
-    }
+    const removeFromCart = (id) => {
+        dispatch({ type: 'REMOVE_ITEM', payload: { id } });
+    };
 
-    function increaseQuantity(id) {
-        setCartItems((prev) => 
-            prev.map((item) =>
-                item.id === id ? { ...item, quantity: item.quantity + 1 } : item
-            )
-        );
-    }
+    const increaseQuantity = (id) => {
+        dispatch({ type: 'INCREASE_QTY', payload: { id } });
+    };
 
-    function decreaseQuantity(id) {
-        setCartItems((prev) => 
-            prev.map((item) =>
-                item.id === id ? { ...item, quantity: item.quantity - 1 } : item
-            )
-            .filter((item) => item.quantity > 0)
-        );
-    }
+    const decreaseQuantity = (id) => {
+        dispatch({ type: 'DECREASE_QTY', payload: { id } });
+    };
 
-    function removeFromCart(id) {
-        setCartItems((prev) => prev.filter((item) => item.id !== id));
-    }
+    const totalItems = state.items.reduce((total, item) => total + item.quantity, 0);
+    const totalPrice = state.items.reduce((total, item) => total + item.price * item.quantity, 0);
 
     const value = {
-        cartItems,
+        cartItems: state.items,
+        totalItems,
+        totalPrice,
         addToCart,
+        removeFromCart,
         increaseQuantity,
         decreaseQuantity,
-        removeFromCart,
-    };
+    }
 
     return (
         <CartContext.Provider value={value}>

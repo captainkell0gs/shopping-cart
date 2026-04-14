@@ -5,18 +5,8 @@ import { Link } from "react-router-dom";
 import "../styles/cart.css";
 
 export default function Cart() {
-  const { cartItems, increaseQuantity, decreaseQuantity, removeFromCart } =
+  const { cartItems, increaseQuantity, decreaseQuantity, removeFromCart, totalItems, totalPrice } =
     useContext(CartContext);
-
-  const cartTotal = cartItems.reduce(
-    (total, item) => total + item.price * item.quantity,
-    0,
-  );
-
-  const totalItems = cartItems.reduce(
-    (total, item) => total + item.quantity,
-    0,
-  );
 
   return (
     <main className="cart">
@@ -56,11 +46,11 @@ export default function Cart() {
 
             <div className="cart__summary-row">
               <span>Subtotal</span>
-              <strong>${cartTotal.toFixed(2)}</strong>
+              <strong>${totalPrice.toFixed(2)}</strong>
             </div>
 
             <button type="button" className="cart__checkout-btn">
-              Checkout (${cartTotal.toFixed(2)})
+              Checkout (${totalPrice.toFixed(2)})
             </button>
           </div>
         </aside>

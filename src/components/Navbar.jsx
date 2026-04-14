@@ -23,9 +23,7 @@ function CartIcon() {
     }
 
     export default function Navbar() {
-    const { cartItems } = useContext(CartContext);
-
-    const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0);
+    const { totalItems } = useContext(CartContext);
 
     return (
         <header className="navbar">
@@ -60,11 +58,11 @@ function CartIcon() {
                     ? "navbar__link navbar__link--cart navbar__link--active"
                     : "navbar__link navbar__link--cart"
                 }
-                aria-label={`Cart with ${cartCount} item${cartCount !== 1 ? "s" : ""}`}
+                aria-label={`Cart with ${totalItems} item${totalItems !== 1 ? "s" : ""}`}
             >
                 <span className="navbar__cart-icon-wrap">
                 <CartIcon />
-                <span className="navbar__cart-badge">{cartCount}</span>
+                <span className="navbar__cart-badge">{totalItems}</span>
                 </span>
                 <span>Cart</span>
             </NavLink>

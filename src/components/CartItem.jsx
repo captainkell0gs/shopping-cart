@@ -11,7 +11,7 @@ export default function CartItem({
             <div className="cart-item__image-wrapper">
                 <img
                     className="cart-item__image"
-                    src={item.image}
+                    src={item.thumbnail}
                     alt={item.title}
                 />
             </div>
